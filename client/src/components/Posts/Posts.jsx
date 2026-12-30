@@ -23,7 +23,8 @@ const Posts = () => {
     data: allPosts,
   } = useInfiniteQuery({
     queryKey: ['posts'],
-    queryFn: ({pageParam = 1}) => fetchAllPosts(pageParam),
+    initialPageParam: 1,
+    queryFn: ({pageParam}) => fetchAllPosts(pageParam),
     getNextPageParam: (lastPage, pages) => {
       return lastPage?.length ? pages?.length + 1 : undefined
     },

@@ -42,7 +42,7 @@ app.use('/api/message', messageRouter)
 app.use('/api/friend', friendRouter)
 app.use('/api/bookmark', bookmarkRouter)
 
-app.get('*', (req, res) => res.send('Page not found'))
+app.get('/{*splat}', (req, res) => res.send('Page not found'))
 app.use(notFound)
 
 app.use((err, req, res, next) => {
